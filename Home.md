@@ -3,7 +3,7 @@ Welcome to the bankportal wiki!
 Install postgres in Ubuntu: PostgreSQL 
 
  -- sudo apt-get update
-  --  sudo apt-get install postgresql postgresql-contrib
+  sudo apt-get install postgresql postgresql-contrib
 
 Add the PostgreSQL Repository:
     
