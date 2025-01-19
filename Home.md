@@ -68,9 +68,12 @@ ALTER USER postgres PASSWORD 'your_secure_password';
 ### Step 9: Exit the PostgreSQL Shell
 ```bash
 \q
+```### Step 10: Check the password You have set the PostgreSQL Shell
+```bash
+psql -U postgres -W 
 ```
 
-### Step 10: Update the Authentication Method
+### Step 11: Update the Authentication Method
 Edit the `pg_hba.conf` file:
 ```bash
 sudo nano /etc/postgresql/17/main/pg_hba.conf
@@ -83,12 +86,12 @@ local   all             postgres                                md5
 
 Save and exit (Ctrl+O, Enter, Ctrl+X).
 
-### Step 11: Restart PostgreSQL for Changes to Take Effect
+### Step 12: Restart PostgreSQL for Changes to Take Effect
 ```bash
 sudo systemctl restart postgresql
 ```
 
-### Step 12: Test the Connection
+### Step 13: Test the Connection
 ```bash
 psql -U postgres -h localhost
 ```
