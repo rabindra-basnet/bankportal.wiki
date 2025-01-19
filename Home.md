@@ -1,87 +1,135 @@
-Welcome to the bankportal wiki!
+# BankPortal Wiki
 
-Install postgres in Ubuntu: PostgreSQL 
+## Installing PostgreSQL on Ubuntu
 
- -- sudo apt-get update
-  sudo apt-get install postgresql postgresql-contrib
+### Step 1: Update System Packages
+```bash
+sudo apt-get update
+```
 
-Add the PostgreSQL Repository:
-    
-  -- sudo apt-get update
-    sudo apt-get install -y wget
-    wget -qO - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
-    sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > 
-    /etc/apt/sources.list.d/pgdg.list'
-    sudo apt-get update
+### Step 2: Install PostgreSQL and Contrib Package
+```bash
+sudo apt-get install postgresql postgresql-contrib
+```
 
-Install PostgreSQL:
- 
-   -- sudo apt-get install -y postgresql-17 postgresql-client-17
+### Step 3: Add the PostgreSQL Repository
+1. Update the package list:
+   ```bash
+   sudo apt-get update
+   ```
 
-Start and Enable PostgreSQL Service
+2. Install `wget`:
+   ```bash
+   sudo apt-get install -y wget
+   ```
 
-  -- sudo systemctl start postgresql
-  -- sudo systemctl enable postgresql
+3. Add the PostgreSQL signing key:
+   ```bash
+   wget -qO - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+   ```
 
-Switch to the postgres User:
-  -- sudo -i -u postgres
+4. Add the PostgreSQL repository:
+   ```bash
+   sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+   ```
 
-Access PostgreSQL: 
-  -- psql
+5. Update the package list again:
+   ```bash
+   sudo apt-get update
+   ```
 
+### Step 4: Install PostgreSQL
+```bash
+sudo apt-get install -y postgresql-17 postgresql-client-17
+```
 
-Set a Password for the postgres User
-   --  ALTER USER postgres PASSWORD 'your_secure_password';
+### Step 5: Start and Enable PostgreSQL Service
+```bash
+sudo systemctl start postgresql
+sudo systemctl enable postgresql
+```
 
-Exit the PostgreSQL Shell:
-   -- \q
+### Step 6: Switch to the `postgres` User
+```bash
+sudo -i -u postgres
+```
 
-Update the Authentication Method
-   -- sudo nano /etc/postgresql/17/main/pg_hba.conf
+### Step 7: Access PostgreSQL
+```bash
+psql
+```
 
-Look for lines with local or host and change the authentication method to md5. For example:
+### Step 8: Set a Password for the `postgres` User
+In the PostgreSQL shell, run:
+```sql
+ALTER USER postgres PASSWORD 'your_secure_password';
+```
 
-sql  Copy Edit
-   -- local   all             postgres                                md5
+### Step 9: Exit the PostgreSQL Shell
+```bash
+\q
+```
+
+### Step 10: Update the Authentication Method
+Edit the `pg_hba.conf` file:
+```bash
+sudo nano /etc/postgresql/17/main/pg_hba.conf
+```
+
+Look for lines with `local` or `host` and change the authentication method to `md5`. For example:
+```sql
+local   all             postgres                                md5
+```
 
 Save and exit (Ctrl+O, Enter, Ctrl+X).
 
-Restart PostgreSQL for changes to take effect:
-  --  sudo systemctl restart postgresql
+### Step 11: Restart PostgreSQL for Changes to Take Effect
+```bash
+sudo systemctl restart postgresql
+```
 
-Test Connection
-  -- psql -U postgres -h localhost
+### Step 12: Test the Connection
+```bash
+psql -U postgres -h localhost
+```
 
+---
 
-To delete PostgreSQL:
- 
-Stop the PostgreSQL Service
-   -- sudo systemctl stop postgresql
+## Uninstalling PostgreSQL on Ubuntu
 
-Remove PostgreSQL Packages
-  -- sudo apt-get --purge remove postgresql postgresql-*
+### Step 1: Stop the PostgreSQL Service
+```bash
+sudo systemctl stop postgresql
+```
 
-Remove PostgreSQL Configuration and Data Files
-    -- sudo rm -rf /var/lib/postgresql/
-     sudo rm -rf /etc/postgresql/
-     sudo rm -rf /var/log/postgresql/
-     sudo rm -rf /usr/lib/postgresql/
+### Step 2: Remove PostgreSQL Packages
+```bash
+sudo apt-get --purge remove postgresql postgresql-*
+```
 
+### Step 3: Remove PostgreSQL Configuration and Data Files
+```bash
+sudo rm -rf /var/lib/postgresql/
+sudo rm -rf /etc/postgresql/
+sudo rm -rf /var/log/postgresql/
+sudo rm -rf /usr/lib/postgresql/
+```
 
-. Remove the PostgreSQL User
-  --  sudo deluser postgres
+### Step 4: Remove the PostgreSQL User
+```bash
+sudo deluser postgres
+```
 
-Verify Uninstallation 
-  --  psql --version
+### Step 5: Verify Uninstallation
+```bash
+psql --version
+```
 
+---
 
+## Notes
+- Replace `your_secure_password` with a strong password of your choice.
+- Use `psql -U postgres -h localhost` to test the connection after installation.
+- Ensure you have root or `sudo` privileges to execute the commands.
 
-Remove PostgreSQL Configuration and Data Files
-
-   
- 
-
-
-
-
-
+This guide provides a step-by-step approach for installing, configuring, and uninstalling PostgreSQL on Ubuntu, suitable for setting up your BankPortal database environment.
